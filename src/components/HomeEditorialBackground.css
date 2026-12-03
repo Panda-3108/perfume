@@ -1,0 +1,161 @@
+/* ==========================================================================
+   HomeEditorialBackground — Soft Luxury Editorial Homepage Backdrop
+   Palette:
+     - Primary background: #F8F5EF
+     - Warm cream: #F3EBDD
+     - Champagne gold: #C6A66B
+     - Soft beige: #E9DDCA
+   ========================================================================== */
+
+.home-editorial-canvas {
+  background:
+    radial-gradient(
+      ellipse 80% 45% at 50% 18%,
+      rgba(243, 235, 221, 0.55) 0%,
+      rgba(248, 245, 239, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 85% 58%,
+      rgba(233, 221, 202, 0.35) 0%,
+      rgba(248, 245, 239, 0) 70%
+    ),
+    #F8F5EF;
+}
+
+/* Full-page subtle editorial layer behind lower homepage sections */
+.home-editorial-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-editorial-bg-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  contain: layout paint style;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 22% 24%,
+      rgba(255, 253, 248, 0.65) 0%,
+      rgba(248, 245, 239, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 60% 55% at 88% 28%,
+      rgba(233, 221, 202, 0.42) 0%,
+      rgba(248, 245, 239, 0) 72%
+    );
+}
+
+/* Subtle architectural & silk accent for lower sections */
+.home-editorial-lower-arch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(220px, 34vw, 520px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Hero Reference Backdrop (photographic cream studio + florals + silk + marble)
+   ========================================================================== */
+
+.hero-editorial-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  background-color: #F8F5EF;
+}
+
+.hero-editorial-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0.88;
+  filter: saturate(0.95) brightness(1.02);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Soft warm-cream readability scrim over center-left text & stats area */
+.hero-editorial-readability {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 56% 64% at 28% 50%,
+      rgba(248, 245, 239, 0.78) 0%,
+      rgba(248, 245, 239, 0.42) 56%,
+      rgba(248, 245, 239, 0) 84%
+    ),
+    radial-gradient(
+      ellipse 34% 26% at 26% 80%,
+      rgba(248, 245, 239, 0.72) 0%,
+      rgba(248, 245, 239, 0) 78%
+    ),
+    linear-gradient(
+      to right,
+      rgba(248, 245, 239, 0.48) 0%,
+      rgba(248, 245, 239, 0.12) 14%,
+      rgba(248, 245, 239, 0) 28%
+    ),
+    linear-gradient(
+      to top,
+      #F8F5EF 0%,
+      rgba(248, 245, 239, 0.65) 5%,
+      rgba(248, 245, 239, 0) 15%
+    );
+}
+
+/* Delicate metallic champagne-gold ribbon sweeping across the bottom silk */
+.hero-editorial-gold-ribbon {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: clamp(110px, 18vh, 190px);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+@media (max-width: 1023px) {
+  .hero-editorial-photo {
+    opacity: 0.68;
+    object-position: center 40%;
+  }
+
+  .hero-editorial-readability {
+    background:
+      radial-gradient(
+        ellipse 88% 58% at 50% 34%,
+        rgba(248, 245, 239, 0.82) 0%,
+        rgba(248, 245, 239, 0.45) 60%,
+        rgba(248, 245, 239, 0.12) 100%
+      ),
+      linear-gradient(
+        to top,
+        #F8F5EF 0%,
+        rgba(248, 245, 239, 0) 14%
+      );
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-editorial-photo {
+    opacity: 0.6;
+  }
+
+  .hero-editorial-gold-ribbon {
+    height: 110px;
+    opacity: 0.55;
+  }
+}

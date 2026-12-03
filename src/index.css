@@ -1,0 +1,134 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================
+   GLOBAL BASE STYLES
+================================= */
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    color: #171717;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display',
+      'Cormorant Garamond',
+      Georgia,
+      serif;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section {
+    scroll-margin-top: 100px;
+  }
+}
+
+/* =================================
+   LUXURY SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8BE8A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4A46A;
+}
+
+/* =================================
+   GLASS EFFECT
+================================= */
+
+.glass {
+  background: rgba(250, 248, 244, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(23, 23, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =================================
+   HORIZONTAL CAROUSEL
+================================= */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =================================
+   SMOOTH ANIMATION UTILITIES
+================================= */
+
+@layer utilities {
+  .will-animate {
+    will-change: transform, opacity;
+  }
+
+  .smooth-transform {
+    transition: transform 0.5s
+      cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .luxury-hover:hover {
+    transform: translateY(-5px);
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

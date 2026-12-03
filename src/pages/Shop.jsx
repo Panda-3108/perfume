@@ -1,0 +1,328 @@
+import React, { useState, useMemo, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { SlidersHorizontal, ArrowUpDown, Search, X } from 'lucide-react';
+import { products } from '../data/products';
+import { ProductGrid } from '../components/ProductGrid';
+import { FilterSidebar } from '../components/FilterSidebar';
+import { motion, AnimatePresence } from 'framer-motion';
+
+export const Shop = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+
+  const searchKey = searchParams.toString();
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
+
+  const [filters, setFilters] = useState(() => ({
+    gender: searchParams.get('gender') || '',
+    brands: searchParams.get('brand') ? [searchParams.get('brand')] : [],
+    category: searchParams.get('category') || '',
+    families: searchParams.get('family') ? [searchParams.get('family')] : [],
+    mood: searchParams.get('mood') || '',
+    maxPrice: searchParams.get('maxPrice') ? Number(searchParams.get('maxPrice')) : 40000,
+    minRating: 0,
+    search: searchParams.get('search') || '',
+    special: searchParams.get('special') || ''
+  }));
+
+  const [sortBy, setSortBy] = useState('popularity');
+
+  // Sync filters cleanly during render when URL search params change
+  if (prevSearchKey !== searchKey) {
+    setPrevSearchKey(searchKey);
+    setFilters(prev => ({
+      ...prev,
+      gender: searchParams.get('gender') || '',
+      brands: searchParams.get('brand') ? [searchParams.get('brand')] : prev.brands,
+      category: searchParams.get('category') || '',
+      families: searchParams.get('family') ? [searchParams.get('family')] : prev.families,
+      mood: searchParams.get('mood') || '',
+      search: searchParams.get('search') || '',
+      special: searchParams.get('special') || '',
+      maxPrice: searchParams.get('maxPrice') ? Number(searchParams.get('maxPrice')) : prev.maxPrice
+    }));
+  }
+
+  const handleFilterChange = useCallback((key, value) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilters({
+      gender: '',
+      brands: [],
+      category: '',
+      families: [],
+      mood: '',
+      maxPrice: 40000,
+      minRating: 0,
+      search: '',
+      special: ''
+    });
+    setSearchParams({});
+  }, [setSearchParams]);
+
+  // Filter & Sort Logic
+  const filteredProducts = useMemo(() => {
+    let result = [...products];
+
+    if (filters.search.trim()) {
+      const q = filters.search.toLowerCase().trim();
+      result = result.filter(p => (
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.fragranceFamily.toLowerCase().includes(q) ||
+        p.mood.toLowerCase().includes(q) ||
+        p.topNotes.some(n => n.toLowerCase().includes(q)) ||
+        p.heartNotes.some(n => n.toLowerCase().includes(q)) ||
+        p.baseNotes.some(n => n.toLowerCase().includes(q))
+      ));
+    }
+
+    if (filters.gender) {
+      result = result.filter(p => p.gender.toLowerCase() === filters.gender.toLowerCase());
+    }
+
+    if (filters.brands && filters.brands.length > 0) {
+      result = result.filter(p => filters.brands.includes(p.brand));
+    }
+
+    if (filters.category) {
+      result = result.filter(p => p.category.toLowerCase().includes(filters.category.toLowerCase()));
+    }
+
+    if (filters.families && filters.families.length > 0) {
+      result = result.filter(p => filters.families.includes(p.fragranceFamily));
+    }
+
+    if (filters.mood) {
+      result = result.filter(p => p.mood.toLowerCase() === filters.mood.toLowerCase());
+    }
+
+    if (filters.maxPrice < 40000) {
+      result = result.filter(p => p.price <= filters.maxPrice);
+    }
+
+    if (filters.minRating > 0) {
+      result = result.filter(p => p.rating >= filters.minRating);
+    }
+
+    if (filters.special === 'bestseller') {
+      result = result.filter(p => p.bestseller);
+    } else if (filters.special === 'newArrival') {
+      result = result.filter(p => p.newArrival);
+    }
+
+    if (sortBy === 'price-asc') {
+      result.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price-desc') {
+      result.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'rating') {
+      result.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+    } else if (sortBy === 'newest') {
+      result.sort((a, b) => (b.newArrival ? 1 : 0) - (a.newArrival ? 1 : 0));
+    } else {
+      result.sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0) || b.reviews - a.reviews);
+    }
+
+    return result;
+  }, [filters, sortBy]);
+
+  const activeFilterCount =
+    (filters.gender ? 1 : 0) +
+    (filters.brands?.length || 0) +
+    (filters.category ? 1 : 0) +
+    (filters.families?.length || 0) +
+    (filters.mood ? 1 : 0) +
+    (filters.maxPrice < 40000 ? 1 : 0) +
+    (filters.minRating > 0 ? 1 : 0) +
+    (filters.special ? 1 : 0) +
+    (filters.search ? 1 : 0);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+    >
+      {/* Page Title & Breadcrumb */}
+      <div className="mb-8">
+        <span className="text-xs uppercase font-bold tracking-widest text-gold block mb-1">
+          Catalog & Collection
+        </span>
+        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
+          Shop All Perfumes
+        </h1>
+        <p className="text-xs sm:text-sm text-charcoal/60 mt-1 max-w-2xl">
+          Browse luxury and iconic perfumes across international fashion houses, Arabian artisans, and niche designers.
+        </p>
+      </div>
+
+      {/* Search & Sort Controls Bar */}
+      <div className="bg-white p-4 rounded-2xl border border-luxury-border shadow-sm mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Inline Search in Shop */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-charcoal/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            placeholder="Search catalog by perfume name, note, or brand..."
+            value={filters.search}
+            onChange={(e) => handleFilterChange('search', e.target.value)}
+            className="w-full pl-10 pr-9 py-2 bg-ivory rounded-xl text-xs text-charcoal border border-luxury-border focus:outline-none focus:border-gold transition-colors"
+          />
+          {filters.search && (
+            <button
+              onClick={() => handleFilterChange('search', '')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal/40 hover:text-charcoal transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* Sort & Mobile Filter Toggle */}
+        <div className="flex items-center justify-between md:justify-end gap-3">
+          <button
+            onClick={() => setIsMobileDrawerOpen(true)}
+            className="lg:hidden px-4 py-2 bg-ivory hover:bg-beige/40 text-charcoal border border-luxury-border rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-gold" />
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="w-4 h-4 rounded-full bg-gold text-charcoal text-[10px] font-bold flex items-center justify-center">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          <div className="flex items-center gap-2">
+            <ArrowUpDown className="w-4 h-4 text-charcoal/40 hidden sm:inline" />
+            <span className="text-xs text-charcoal/60 font-medium hidden sm:inline">Sort:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-3 py-2 bg-ivory border border-luxury-border rounded-xl text-xs font-semibold text-charcoal focus:outline-none focus:border-gold cursor-pointer transition-colors"
+            >
+              <option value="popularity">Most Popular & Bestselling</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Active Filter Pills Bar (if any) */}
+      {activeFilterCount > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          <span className="text-xs text-charcoal/50 font-medium">Active Filters:</span>
+          {filters.gender && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Gender: {filters.gender}</span>
+              <button onClick={() => handleFilterChange('gender', '')}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          )}
+          {filters.category && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Category: {filters.category}</span>
+              <button onClick={() => handleFilterChange('category', '')}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          )}
+          {filters.brands?.map(b => (
+            <span key={b} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Brand: {b}</span>
+              <button onClick={() => handleFilterChange('brands', filters.brands.filter(item => item !== b))}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          ))}
+          {filters.families?.map(f => (
+            <span key={f} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Family: {f}</span>
+              <button onClick={() => handleFilterChange('families', filters.families.filter(item => item !== f))}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          ))}
+          {filters.mood && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Mood: {filters.mood}</span>
+              <button onClick={() => handleFilterChange('mood', '')}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          )}
+          {filters.maxPrice < 40000 && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-ivory text-xs font-medium">
+              <span>Under ₹{filters.maxPrice.toLocaleString('en-IN')}</span>
+              <button onClick={() => handleFilterChange('maxPrice', 40000)}>
+                <X className="w-3 h-3 hover:text-gold" />
+              </button>
+            </span>
+          )}
+          <button
+            onClick={handleResetFilters}
+            className="text-xs text-rose-600 hover:underline font-semibold ml-2"
+          >
+            Clear All
+          </button>
+        </div>
+      )}
+
+      {/* Main Content Layout */}
+      <div className="flex gap-8 items-start">
+        {/* Desktop Sidebar */}
+        <div className="hidden lg:block">
+          <FilterSidebar
+            filters={filters}
+            onFilterChange={handleFilterChange}
+            onResetFilters={handleResetFilters}
+            totalResults={filteredProducts.length}
+          />
+        </div>
+
+        {/* Mobile Filter Drawer */}
+        <AnimatePresence>
+          {isMobileDrawerOpen && (
+            <motion.div
+              key="mobile-filter-drawer"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <FilterSidebar
+                filters={filters}
+                onFilterChange={handleFilterChange}
+                onResetFilters={handleResetFilters}
+                totalResults={filteredProducts.length}
+                isMobileDrawer={true}
+                onCloseMobileDrawer={() => setIsMobileDrawerOpen(false)}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Product Grid Area */}
+        <div className="flex-1 min-w-0">
+          <div className="mb-4 flex items-center justify-between text-xs text-charcoal/60">
+            <span>Showing <strong>{filteredProducts.length}</strong> of {products.length} fragrances</span>
+          </div>
+
+          <ProductGrid
+            products={filteredProducts}
+            onResetFilters={handleResetFilters}
+            emptyMessage="No perfumes match the selected criteria."
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+};
