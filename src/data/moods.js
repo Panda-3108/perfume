@@ -63,7 +63,7 @@ export const moods = [
     id: "elegant",
     name: "Elegant",
     tagline: "Sophisticated, graceful, and refined",
-    description: "Noble Tuscan iris, powdery musks, and haute couture florals tailored for red carpets, galas, and quiet luxury.",
+    description: "Noble Tuscan iris, powdery musks, and luxury couture florals tailored for red carpets, galas, and quiet luxury.",
     keyNotes: ["Iris", "Musk", "Sophisticated Floral Notes", "White Woods"],
     scentFamilies: ["Floral", "Powdery", "Woody"],
     whyItMatches: "Powdery Florentine orris and whisper-soft white musks embody understated aristocratic luxury and high sophistication.",

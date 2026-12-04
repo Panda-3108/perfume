@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { CartProvider } from './context/CartContext';
@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { Toast } from './components/Toast';
 import { ScrollToTop } from './components/ScrollToTop';
+import { SplashScreen } from './components/SplashScreen';
 import SmoothScroll from './components/SmoothScroll';
 
 import { Home } from './pages/Home';
@@ -24,15 +25,27 @@ const Cart = lazy(() => import('./pages/Cart').then((m) => ({ default: m.Cart })
 const Checkout = lazy(() => import('./pages/Checkout').then((m) => ({ default: m.Checkout })));
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const SupportInfo = lazy(() => import('./pages/SupportInfo').then((m) => ({ default: m.SupportInfo })));
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <SmoothScroll>
           <CartProvider>
             <WishlistProvider>
-              <div className="min-h-screen flex flex-col bg-ivory text-charcoal font-sans antialiased">
+              {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
+              <div
+                className={`min-h-screen flex flex-col bg-ivory text-charcoal font-sans antialiased ${
+                  showSplash ? 'splash-home-stage' : ''
+                }`}
+              >
                 <ScrollToTop />
                 <Navbar />
 
@@ -50,7 +63,12 @@ export default function App() {
                       <Route path="/cart" element={<Cart />} />
                       <Route path="/checkout" element={<Checkout />} />
                       <Route path="/about" element={<About />} />
+                      <Route path="/about-us" element={<About />} />
                       <Route path="/contact" element={<Contact />} />
+                      <Route path="/shipping" element={<SupportInfo section="shipping" />} />
+                      <Route path="/returns" element={<SupportInfo section="returns" />} />
+                      <Route path="/privacy-policy" element={<SupportInfo section="privacy" />} />
+                      <Route path="/terms" element={<SupportInfo section="terms" />} />
                     </Routes>
                   </Suspense>
                 </main>

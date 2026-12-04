@@ -17,7 +17,7 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08
+      staggerChildren: 0.035
     }
   }
 };
@@ -25,13 +25,13 @@ const containerVariants = {
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 22
+    y: 16
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
+      duration: 0.4,
       ease: [0.22, 1, 0.36, 1]
     }
   }
@@ -40,13 +40,13 @@ const fadeUp = {
 const productVariants = {
   hidden: {
     opacity: 0,
-    y: 24
+    y: 16
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.34,
       ease: [0.22, 1, 0.36, 1]
     }
   }
@@ -95,7 +95,7 @@ export const BrandDetails = () => {
             src={brand.image}
             alt={brand.name}
             decoding="async"
-            className="w-full h-full object-cover object-center filter blur-xs"
+            className="w-full h-full object-cover object-center"
           />
         </motion.div>
 
@@ -199,30 +199,18 @@ export const BrandDetails = () => {
           {/* Gender Filter Tabs */}
           <div className="flex gap-2">
             {['All', 'Men', 'Women', 'Unisex'].map(g => (
-              <motion.button
+              <button
+                type="button"
                 key={g}
-                whileTap={{ scale: 0.94 }}
                 onClick={() => setSelectedGender(g)}
-                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-[transform,background-color,color,border-color] duration-200 active:scale-95 transform-gpu ${
                   selectedGender === g
-                    ? 'bg-charcoal text-ivory shadow-sm'
+                    ? 'bg-charcoal text-ivory border border-gold/40 shadow-sm'
                     : 'bg-white border border-luxury-border text-charcoal/70 hover:border-gold'
                 }`}
               >
                 {g}
-
-                {selectedGender === g && (
-                  <motion.span
-                    layoutId="brandGenderIndicator"
-                    className="absolute inset-0 rounded-lg border border-gold/40 pointer-events-none"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 350,
-                      damping: 30
-                    }}
-                  />
-                )}
-              </motion.button>
+              </button>
             ))}
           </div>
         </motion.div>

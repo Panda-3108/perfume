@@ -14,7 +14,9 @@ export const BrandCard = memo(({ brand }) => {
         <img
           src={brand.image}
           alt={brand.name}
-          className="w-full h-full object-cover opacity-80 transform-gpu group-hover:scale-108 group-hover:opacity-90 transition-[transform,opacity] duration-700 ease-out"
+          width={600}
+          height={400}
+          className="w-full h-full object-cover opacity-80 transform-gpu group-hover:scale-[1.06] group-hover:opacity-90 transition-[transform,opacity] duration-700 ease-out"
           loading="lazy"
           decoding="async"
         />
@@ -30,7 +32,7 @@ export const BrandCard = memo(({ brand }) => {
               {brand.name}
             </h3>
           </div>
-          <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-gold transition-colors duration-200">
+          <div className="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center group-hover:bg-gold transition-colors duration-200">
             <ArrowUpRight className="w-4 h-4 text-white" />
           </div>
         </div>

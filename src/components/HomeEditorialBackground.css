@@ -81,7 +81,6 @@
   object-fit: cover;
   object-position: center 46%;
   opacity: 0.88;
-  filter: saturate(0.95) brightness(1.02);
   transform: translate3d(0, 0, 0);
 }
 

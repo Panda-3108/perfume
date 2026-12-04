@@ -34,7 +34,7 @@ export const ProductCard = memo(({ product }) => {
 
   return (
     <>
-      <div className="group relative bg-white rounded-2xl overflow-hidden border border-luxury-border/80 shadow-card hover:-translate-y-1.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu flex flex-col justify-between">
+      <div className="group relative bg-white rounded-2xl overflow-hidden border border-luxury-border/80 shadow-card hover:-translate-y-1.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu [contain:layout_style] flex flex-col justify-between">
         {/* GPU-composited hover shadow layer */}
         <div
           aria-hidden="true"
@@ -47,7 +47,9 @@ export const ProductCard = memo(({ product }) => {
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover object-center transform-gpu group-hover:scale-108 transition-transform duration-700 ease-out"
+              width={400}
+              height={533}
+              className="w-full h-full object-cover object-center transform-gpu group-hover:scale-[1.06] transition-transform duration-700 ease-out"
               loading="lazy"
               decoding="async"
             />
@@ -81,7 +83,7 @@ export const ProductCard = memo(({ product }) => {
           <div className="absolute inset-x-3 bottom-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transform-gpu translate-y-3 group-hover:translate-y-0 transition-[opacity,transform] duration-300 ease-out">
             <button
               onClick={handleQuickView}
-              className="flex-1 py-2.5 px-3 bg-white/95 backdrop-blur-md text-charcoal hover:text-gold text-xs font-semibold rounded-xl shadow-md border border-luxury-border flex items-center justify-center gap-1.5 transition-colors duration-200"
+              className="flex-1 py-2.5 px-3 bg-white/95 text-charcoal hover:text-gold text-xs font-semibold rounded-xl shadow-md border border-luxury-border flex items-center justify-center gap-1.5 transition-colors duration-200"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Quick View</span>

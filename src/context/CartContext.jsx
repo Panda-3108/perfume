@@ -1,4 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { products } from '../data/products';
+
+const productMap = new Map(products.map((p) => [p.id, p]));
 
 const CartContext = createContext();
 const CartActionsContext = createContext();
@@ -27,7 +30,13 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item) => {
+        const latestProduct = productMap.get(item.productId || item.product?.id);
+        return latestProduct ? { ...item, product: latestProduct } : item;
+      });
     } catch {
       return [];
     }

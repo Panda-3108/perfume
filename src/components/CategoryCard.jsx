@@ -30,14 +30,16 @@ export const CategoryCard = memo(({ category }) => {
         <img
           src={category.image}
           alt={category.title}
-          className="w-full h-full object-cover transform-gpu group-hover:scale-110 transition-transform duration-700 ease-out"
+          width={600}
+          height={450}
+          className="w-full h-full object-cover transform-gpu group-hover:scale-105 transition-transform duration-700 ease-out"
           loading="lazy"
           decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
 
         <div className="absolute top-3 right-3">
-          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider bg-white/90 backdrop-blur-sm text-charcoal rounded-full">
+          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider bg-white/95 text-charcoal rounded-full">
             {category.itemCount}
           </span>
         </div>

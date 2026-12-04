@@ -1,5 +1,8 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useCartActions } from './CartContext';
+import { products } from '../data/products';
+
+const productMap = new Map(products.map((p) => [p.id, p]));
 
 const WishlistContext = createContext();
 
@@ -9,7 +12,10 @@ export const WishlistProvider = ({ children }) => {
   const [wishlistItems, setWishlistItems] = useState(() => {
     try {
       const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item) => productMap.get(item.id) || item);
     } catch {
       return [];
     }
@@ -30,12 +36,18 @@ export const WishlistProvider = ({ children }) => {
     [wishlistItems]
   );
 
+  const wishlistIdSetRef = useRef(wishlistIdSet);
+  useEffect(() => {
+    wishlistIdSetRef.current = wishlistIdSet;
+  }, [wishlistIdSet]);
+
   const isInWishlist = useCallback(
     (productId) => wishlistIdSet.has(productId),
     [wishlistIdSet]
   );
 
   const toggleWishlist = useCallback((product) => {
+    const wasInWishlist = wishlistIdSetRef.current.has(product.id);
     setWishlistItems(prev => {
       const exists = prev.some(item => item.id === product.id);
       if (exists) {
@@ -43,12 +55,12 @@ export const WishlistProvider = ({ children }) => {
       }
       return [...prev, product];
     });
-    if (wishlistIdSet.has(product.id)) {
+    if (wasInWishlist) {
       showToast(`Removed ${product.name} from wishlist`, 'info');
     } else {
       showToast(`Saved ${product.name} to wishlist`);
     }
-  }, [wishlistIdSet, showToast]);
+  }, [showToast]);
 
   const removeFromWishlist = useCallback((productId) => {
     setWishlistItems(prev => prev.filter(item => item.id !== productId));

@@ -10,27 +10,27 @@ import { motion, AnimatePresence } from 'framer-motion';
 const easeOut = [0.22, 1, 0.36, 1];
 
 const reveal = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: easeOut }
+    transition: { duration: 0.38, ease: easeOut }
   }
 };
 
 const stagger = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.05, delayChildren: 0.05 }
+    transition: { staggerChildren: 0.035, delayChildren: 0.02 }
   }
 };
 
 const cardReveal = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: easeOut }
+    transition: { duration: 0.34, ease: easeOut }
   }
 };
 
@@ -112,7 +112,7 @@ export const MoodFinder = () => {
         variants={stagger}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
+        viewport={{ once: true, amount: 0.04 }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">

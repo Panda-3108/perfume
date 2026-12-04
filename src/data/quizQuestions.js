@@ -60,7 +60,7 @@ export const quizQuestions = [
       { label: "Budget-Friendly & Value (Under ₹4,000)", value: "budget", desc: "High quality Middle Eastern gems and accessible icons" },
       { label: "Designer Everyday (₹4,000 – ₹10,000)", value: "designer", desc: "Beloved classics from Versace, Paco Rabanne, and Armani" },
       { label: "Premium Luxury (₹10,000 – ₹20,000)", value: "premium", desc: "Couture releases from Dior, Chanel, and YSL" },
-      { label: "Haute Niche & Exclusive (₹20,000+)", value: "niche", desc: "Rare artisanal blends from Creed, Tom Ford Private Blend, and MFK" }
+      { label: "Luxury Niche & Exclusive (₹20,000+)", value: "niche", desc: "Rare artisanal blends from Creed, Tom Ford Private Blend, and MFK" }
     ]
   },
   {

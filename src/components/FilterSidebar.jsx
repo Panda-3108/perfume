@@ -364,10 +364,13 @@ export const FilterSidebar = memo(({
       <div className="fixed inset-0 z-50 overflow-hidden">
         <div
           onClick={onCloseMobileDrawer}
-          className="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-charcoal/60"
         />
         <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-          <div className="w-screen max-w-xs bg-ivory p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+          <div
+            data-lenis-prevent
+            className="w-screen max-w-xs bg-ivory p-6 overflow-y-auto shadow-2xl flex flex-col justify-between"
+          >
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-luxury-border mb-4">
                 <h3 className="font-serif text-lg font-semibold text-charcoal">Filter Fragrances</h3>
@@ -396,7 +399,7 @@ export const FilterSidebar = memo(({
   }
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-white/70 backdrop-blur-sm p-5 rounded-2xl border border-luxury-border shadow-sm sticky top-28 h-fit">
+    <aside className="w-64 flex-shrink-0 bg-white/95 p-5 rounded-2xl border border-luxury-border shadow-sm sticky top-28 h-fit">
       {content}
     </aside>
   );

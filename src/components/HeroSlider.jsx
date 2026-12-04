@@ -39,7 +39,7 @@ const HERO_SLIDES = [
   },
   {
     id: 'haute-parfumerie',
-    eyebrow: 'HAUTE PARFUMERIE',
+    eyebrow: 'HIGH PERFUMERY',
     title: 'Luminous Reserve',
     notes: 'Champagne Musk • Red Petal',
     alt: 'Minimalist cylindrical crystal perfume bottle with fluted champagne-gold cap on gold-veined white marble surrounded by deep red roses',
@@ -305,7 +305,7 @@ export const HeroSlider = memo(({ onSlideChange }) => {
           type="button"
           onClick={prevSlide}
           aria-label="Previous perfume slide"
-          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ivory/85 hover:bg-gold text-charcoal hover:text-ivory border border-gold/35 hover:border-gold backdrop-blur-md flex items-center justify-center shadow-md hover:shadow-luxury-hover transition-all duration-300 active:scale-95"
+          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ivory/90 hover:bg-gold text-charcoal hover:text-ivory border border-gold/35 hover:border-gold flex items-center justify-center shadow-md transition-[transform,background-color,border-color,color] duration-200 active:scale-95 transform-gpu"
         >
           <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -315,14 +315,14 @@ export const HeroSlider = memo(({ onSlideChange }) => {
           type="button"
           onClick={nextSlide}
           aria-label="Next perfume slide"
-          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ivory/85 hover:bg-gold text-charcoal hover:text-ivory border border-gold/35 hover:border-gold backdrop-blur-md flex items-center justify-center shadow-md hover:shadow-luxury-hover transition-all duration-300 active:scale-95"
+          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ivory/90 hover:bg-gold text-charcoal hover:text-ivory border border-gold/35 hover:border-gold flex items-center justify-center shadow-md transition-[transform,background-color,border-color,color] duration-200 active:scale-95 transform-gpu"
         >
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
         {/* Pagination Dots */}
         <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/80 backdrop-blur-md border border-gold/25 shadow-sm"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/90 border border-gold/25 shadow-sm"
           role="tablist"
           aria-label="Choose a hero slide"
         >
@@ -336,7 +336,7 @@ export const HeroSlider = memo(({ onSlideChange }) => {
                 aria-selected={isActive}
                 aria-label={`View slide ${index + 1}: ${slide.title}`}
                 onClick={() => goToSlide(index)}
-                className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                className={`h-2 rounded-full transition-[width,background-color] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   isActive
                     ? 'w-7 bg-gold shadow-sm'
                     : 'w-2 bg-charcoal/25 hover:bg-gold-light'

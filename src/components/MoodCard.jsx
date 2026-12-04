@@ -1,5 +1,4 @@
 import React, { memo } from 'react';
-import { motion } from 'framer-motion';
 import { Sparkles, Heart, Shield, Zap, Moon, Crown, Sun, Coffee, Check } from 'lucide-react';
 
 const iconMap = {
@@ -17,13 +16,10 @@ export const MoodCard = memo(({ mood, isSelected, onSelect }) => {
   const IconComponent = iconMap[mood.icon] || Sparkles;
 
   return (
-    <motion.button
+    <button
       type="button"
-      whileHover={{ y: -4, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelect(mood)}
-      className={`text-left w-full relative rounded-2xl overflow-hidden transition-colors duration-250 p-4 sm:p-5 flex flex-col justify-between border transform-gpu ${
+      className={`text-left w-full relative rounded-2xl overflow-hidden transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.015] active:scale-[0.98] p-4 sm:p-5 flex flex-col justify-between border transform-gpu ${
         isSelected
           ? 'bg-charcoal text-ivory border-gold ring-2 ring-gold/40 shadow-xl'
           : 'bg-white hover:bg-ivory text-charcoal border-luxury-border shadow-card hover:border-gold/40'
@@ -35,7 +31,7 @@ export const MoodCard = memo(({ mood, isSelected, onSelect }) => {
           className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-200 ${
             isSelected
               ? 'bg-gold text-charcoal'
-              : 'bg-beige/40 text-gold group-hover:bg-gold/20'
+              : 'bg-beige/40 text-gold'
           }`}
         >
           <IconComponent className="w-5 h-5 stroke-[2]" />
@@ -77,7 +73,7 @@ export const MoodCard = memo(({ mood, isSelected, onSelect }) => {
           ))}
         </div>
       </div>
-    </motion.button>
+    </button>
   );
 });
 

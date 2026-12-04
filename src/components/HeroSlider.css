@@ -4,6 +4,7 @@
    ========================================================================== */
 
 .hero-slider-frame {
+  contain: layout paint;
   background: radial-gradient(
     circle at 65% 45%,
     rgba(244, 239, 230, 0.95) 0%,

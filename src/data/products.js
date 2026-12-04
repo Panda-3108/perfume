@@ -5,11 +5,11 @@ export const products = [
     name: "Sauvage Eau de Parfum",
     brand: "Dior",
     brandId: "dior",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVjrS5i-24qbwW_N-FRoHn49soCWdmZaqLO-Bzfb0QoQzHFpiQrQpRfM&s=10",
     images: [
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVjrS5i-24qbwW_N-FRoHn49soCWdmZaqLO-Bzfb0QoQzHFpiQrQpRfM&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVjrS5i-24qbwW_N-FRoHn49soCWdmZaqLO-Bzfb0QoQzHFpiQrQpRfM&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVjrS5i-24qbwW_N-FRoHn49soCWdmZaqLO-Bzfb0QoQzHFpiQrQpRfM&s=10"
     ],
     price: 11500,
     originalPrice: 13900,
@@ -69,10 +69,10 @@ export const products = [
     name: "Y Eau de Parfum",
     brand: "Yves Saint Laurent",
     brandId: "ysl",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3krg7XIFn2iR4341qIO--x1Wp61at_h2lz1770GjsrnieCakeKr-u740&s=10",
     images: [
-      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3krg7XIFn2iR4341qIO--x1Wp61at_h2lz1770GjsrnieCakeKr-u740&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3krg7XIFn2iR4341qIO--x1Wp61at_h2lz1770GjsrnieCakeKr-u740&s=10"
     ],
     price: 9200,
     originalPrice: 11000,
@@ -90,14 +90,14 @@ export const products = [
     occasion: "Clubbing, Date Night & Everyday Signature",
     season: "All Seasons",
     sizes: [40, 60, 100],
-    description: "A bold, dark fougère with crisp green apple and aromatic sage underscored by smoky woods. Crafted for the self-made man who dares to follow his passions.",
+    description: "A bold, dark aromatic fougere with crisp green apple and aromatic sage underscored by smoky woods. Crafted for the self-made man who dares to follow his passions.",
     bestseller: true,
     newArrival: false,
     featured: true
   },
   {
     id: "armani-acqua-di-gio-profondo",
-    name: "Acqua di Giò Profondo",
+    name: "Acqua di Gio Profondo",
     brand: "Giorgio Armani",
     brandId: "armani",
     image: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80",
@@ -131,9 +131,9 @@ export const products = [
     name: "Eros Flame Eau de Parfum",
     brand: "Versace",
     brandId: "versace",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgtryInO2o2LpZc3jykgRh1gGZajBFJWKOV_zpux4hcBliXb1xMtTIslYp&s=10",
     images: [
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgtryInO2o2LpZc3jykgRh1gGZajBFJWKOV_zpux4hcBliXb1xMtTIslYp&s=10"
     ],
     price: 7800,
     originalPrice: 9200,
@@ -161,9 +161,9 @@ export const products = [
     name: "Invictus Victory Elixir",
     brand: "Paco Rabanne",
     brandId: "paco-rabanne",
-    image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCAEYIo7okXvRgrDB0C0lD3Ueww57_03cvT2zEqETccA&s=10",
     images: [
-      "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCAEYIo7okXvRgrDB0C0lD3Ueww57_03cvT2zEqETccA&s=10"
     ],
     price: 8400,
     originalPrice: 9900,
@@ -191,10 +191,10 @@ export const products = [
     name: "Aventus Eau de Parfum",
     brand: "Creed",
     brandId: "creed",
-    image: "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz4SO2MsLv_UxpKlzioi5L_OQX7B3bfuuBf2j0fR_3N6gb_x0CS2s83Nac&s=10",
     images: [
-      "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz4SO2MsLv_UxpKlzioi5L_OQX7B3bfuuBf2j0fR_3N6gb_x0CS2s83Nac&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz4SO2MsLv_UxpKlzioi5L_OQX7B3bfuuBf2j0fR_3N6gb_x0CS2s83Nac&s=10"
     ],
     price: 28500,
     originalPrice: 32000,
@@ -206,7 +206,7 @@ export const products = [
     mood: "Confident & Bold",
     topNotes: ["Pineapple", "Bergamot", "Blackcurrant", "Apple"],
     heartNotes: ["Birch", "Patchouli", "Moroccan Jasmine", "Rose"],
-    baseNotes: ["Musk", "Oakmoss", "Ambergris", "Vanille"],
+    baseNotes: ["Musk", "Oakmoss", "Ambergris", "Vanilla"],
     longevity: "10-14 Hours",
     sillage: "Strong",
     occasion: "Milestone Celebrations, Executive Meetings, Weddings",
@@ -222,9 +222,9 @@ export const products = [
     name: "Asad Eau de Parfum",
     brand: "Lattafa",
     brandId: "lattafa",
-    image: "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80",
+    image: "https://scentira.in/cdn/shop/files/lattafa-asad-edp.webp?v=1792480159&width=1024",
     images: [
-      "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80"
+      "https://scentira.in/cdn/shop/files/lattafa-asad-edp.webp?v=1792480159&width=1024"
     ],
     price: 2499,
     originalPrice: 3499,
@@ -254,9 +254,9 @@ export const products = [
     name: "Coco Mademoiselle Eau de Parfum",
     brand: "Chanel",
     brandId: "chanel",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgOoWig4wQBDlYLHZfRGzE3_s1gt4BxkgcTBHsuUO0XndKtUoOKuf-wBoi&s=10",
     images: [
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgOoWig4wQBDlYLHZfRGzE3_s1gt4BxkgcTBHsuUO0XndKtUoOKuf-wBoi&s=10",
       "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80"
     ],
     price: 14500,
@@ -285,7 +285,7 @@ export const products = [
     name: "J'adore Eau de Parfum",
     brand: "Dior",
     brandId: "dior",
-    image: "https://images.unsplash.com/photo-1583445013765-46c20c4a6772?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhMAdq_s46xuWBo5Amwrtv32Q34rzl2GzIBVczqDQtQ&s=10",
     images: [
       "https://images.unsplash.com/photo-1583445013765-46c20c4a6772?auto=format&fit=crop&w=800&q=80"
     ],
@@ -315,7 +315,7 @@ export const products = [
     name: "Libre Eau de Parfum",
     brand: "Yves Saint Laurent",
     brandId: "ysl",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjP2-pcQF7ewHIvxdrY1RmdPxrc5UynXQMxmMugggSSA&s=10",
     images: [
       "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80"
     ],
@@ -332,7 +332,7 @@ export const products = [
     baseNotes: ["Madagascar Vanilla", "Musk", "Cedar", "Ambergris"],
     longevity: "10-12 Hours",
     sillage: "Strong",
-    occasion: "Evening Soirées, Confident Boardroom, Modern Glamour",
+    occasion: "Evening Events, Confident Boardroom, Modern Glamour",
     season: "Autumn, Winter & Spring",
     sizes: [30, 50, 90],
     description: "The fragrance of freedom. Combining the burning sensuality of Moroccan orange blossom with the aromatic audacity of Diva lavender from France.",
@@ -345,9 +345,9 @@ export const products = [
     name: "Good Girl Eau de Parfum",
     brand: "Carolina Herrera",
     brandId: "carolina-herrera",
-    image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80",
+    image: "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111622/FTj7L1sL90p-000000000493111622_2.jpg",
     images: [
-      "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80"
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000493111622/FTj7L1sL90p-000000000493111622_2.jpg"
     ],
     price: 9200,
     originalPrice: 10800,
@@ -372,12 +372,12 @@ export const products = [
   },
   {
     id: "lancome-la-vie-est-belle",
-    name: "La Vie Est Belle L'Eau de Parfum",
+    name: "La Vie Est Belle Eau de Parfum",
     brand: "Burberry",
     brandId: "burberry",
-    image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
+    image: "https://www.fridaycharm.com/cdn/shop/products/Lancome-La-Vie-Est-Belle-EDP-W-75ml-1.jpg?v=1569828660&width=1080",
     images: [
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+      "https://www.fridaycharm.com/cdn/shop/products/Lancome-La-Vie-Est-Belle-EDP-W-75ml-1.jpg?v=1569828660&width=1080"
     ],
     price: 9400,
     originalPrice: 11200,
@@ -405,7 +405,7 @@ export const products = [
     name: "Goddess Eau de Parfum",
     brand: "Burberry",
     brandId: "burberry",
-    image: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=80",
+    image: "https://www.reneecosmetics.in/cdn/shop/files/RENEE_GODDESSperfumePi_1.jpg?v=1756149353&width=1445",
     images: [
       "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=80"
     ],
@@ -435,9 +435,9 @@ export const products = [
     name: "Bright Crystal Eau de Toilette",
     brand: "Versace",
     brandId: "versace",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+    image: "https://fragfreak.in/cdn/shop/files/versace-bright-crystal-edt-for-women.png?v=1781198269&width=1024",
     images: [
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      "https://fragfreak.in/cdn/shop/files/versace-bright-crystal-edt-for-women.png?v=1781198269&width=1024"
     ],
     price: 6900,
     originalPrice: 8200,
@@ -464,13 +464,13 @@ export const products = [
   // --- UNISEX PERFUMES ---
   {
     id: "mfk-baccarat-rouge-540",
-    name: "Baccarat Rouge 540 Extrait",
+    name: "Baccarat Rouge 540 Extract",
     brand: "Tom Ford",
     brandId: "tom-ford",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKo1PFC9qs2mZfZiWkuU4ARcTk2kHDLQfWik_uIeWYRFoDc2aKoeqOtZk&s=10",
     images: [
-      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKo1PFC9qs2mZfZiWkuU4ARcTk2kHDLQfWik_uIeWYRFoDc2aKoeqOtZk&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKo1PFC9qs2mZfZiWkuU4ARcTk2kHDLQfWik_uIeWYRFoDc2aKoeqOtZk&s=10"
     ],
     price: 34500,
     originalPrice: 38000,
@@ -498,7 +498,7 @@ export const products = [
     name: "Oud Wood Private Blend",
     brand: "Tom Ford",
     brandId: "tom-ford",
-    image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC4M16Rw04hLGBRo8ewfI9_oGWU2ANSp5US6T5LVUcWw&s=10",
     images: [
       "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80"
@@ -529,7 +529,7 @@ export const products = [
     name: "CK One Eau de Toilette",
     brand: "Gucci",
     brandId: "gucci",
-    image: "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUYLjvpxLEZzrea0p3z3XfqDDvjNUbt1cTmZoPmtcx-qAtvEssoRuDynE&s=10",
     images: [
       "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80"
     ],
@@ -559,7 +559,7 @@ export const products = [
     name: "Wood Sage & Sea Salt Cologne",
     brand: "Burberry",
     brandId: "burberry",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzKZKJGk_B2GGNlVNP-XPhlwV4HOQu_7YLhokgcgWW2vsOEih07LDTo5o&s=10",
     images: [
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
     ],
@@ -589,10 +589,10 @@ export const products = [
     name: "Khamrah Eau de Parfum",
     brand: "Lattafa",
     brandId: "lattafa",
-    image: "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGyf9Tyv4c66ElHHFPCvyKE5_t2Bdcv3Xjljb04TagIHQtwr6WakJiTAA&s=10",
     images: [
-      "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGyf9Tyv4c66ElHHFPCvyKE5_t2Bdcv3Xjljb04TagIHQtwr6WakJiTAA&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGyf9Tyv4c66ElHHFPCvyKE5_t2Bdcv3Xjljb04TagIHQtwr6WakJiTAA&s=10"
     ],
     price: 3299,
     originalPrice: 4999,
@@ -622,9 +622,9 @@ export const products = [
     name: "Hawas for Him Eau de Parfum",
     brand: "Rasasi",
     brandId: "rasasi",
-    image: "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2afu9aJsI8ZhiEOu8GRyZBDReuoatBpzU9jvG5_Gj9rLQTL7wIrfgYPOS&s=10",
     images: [
-      "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2afu9aJsI8ZhiEOu8GRyZBDReuoatBpzU9jvG5_Gj9rLQTL7wIrfgYPOS&s=100"
     ],
     price: 4200,
     originalPrice: 5500,
@@ -652,9 +652,9 @@ export const products = [
     name: "Amber Wood W Series",
     brand: "Ajmal",
     brandId: "ajmal",
-    image: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNq45B8dFGDGJGZUTIlFRcOanWtHi3auZyvPFjmoODYg&s=100",
     images: [
-      "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNq45B8dFGDGJGZUTIlFRcOanWtHi3auZyvPFjmoODYg&s=100"
     ],
     price: 11999,
     originalPrice: 14500,
@@ -669,7 +669,7 @@ export const products = [
     baseNotes: ["Amber", "Woody Notes", "Patchouli"],
     longevity: "14-18 Hours",
     sillage: "Strong",
-    occasion: "Royal Weddings, Black-Tie Soirées, Winter Banquets",
+    occasion: "Royal Weddings, Black-Tie Galas, Winter Banquets",
     season: "Autumn & Winter",
     sizes: [100],
     description: "A true masterpiece imbued with the majestic power of amber. Deep, intricate, and layered with noble Tuscan iris and smoky woods.",
@@ -682,9 +682,9 @@ export const products = [
     name: "Black Orchid Eau de Parfum",
     brand: "Tom Ford",
     brandId: "tom-ford",
-    image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRimTv98TFpRDVI3jJD5yaV8pH8sROYEWkCar8QDTacLf_dH6CPZGi-ATU&s=10",
     images: [
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRimTv98TFpRDVI3jJD5yaV8pH8sROYEWkCar8QDTacLf_dH6CPZGi-ATU&s=10"
     ],
     price: 16500,
     originalPrice: 19000,
@@ -696,7 +696,7 @@ export const products = [
     mood: "Mysterious",
     topNotes: ["Truffle", "Gardenia", "Blackcurrant", "Ylang-Ylang", "Bergamot"],
     heartNotes: ["Orchid", "Spices", "Gardenia", "Fruity Notes", "Lotus"],
-    baseNotes: ["Mexican Chocolate", "Patchouli", "Vanille", "Incense", "Amber", "Sandalwood"],
+    baseNotes: ["Mexican Chocolate", "Patchouli", "Vanilla", "Incense", "Amber", "Sandalwood"],
     longevity: "12-16 Hours",
     sillage: "Enormous",
     occasion: "Late Night Seduction, Dramatic Galas, Theater Evenings",
@@ -712,7 +712,7 @@ export const products = [
     name: "Gucci Bloom Eau de Parfum",
     brand: "Gucci",
     brandId: "gucci",
-    image: "https://images.unsplash.com/photo-1583445013765-46c20c4a6772?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn4N-YpPXRacIeX3DAgGoAM8l7-Iw74q50LzfDwm3SxD0WtCjnIPx4-Mg&s=10",
     images: [
       "https://images.unsplash.com/photo-1583445013765-46c20c4a6772?auto=format&fit=crop&w=800&q=80"
     ],
@@ -742,9 +742,9 @@ export const products = [
     name: "Le Male Elixir Parfum",
     brand: "Jean Paul Gaultier",
     brandId: "jean-paul-gaultier",
-    image: "https://images.unsplash.com/photo-1563178406-4cdc2923acbc?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-p6UMVXRYTmSn4spiPDWRTAhPL-zk4KzVq51aoa6OfoG7watTHzsBssY&s=10  ",
     images: [
-      "https://images.unsplash.com/photo-1563178406-4cdc2923acbc?auto=format&fit=crop&w=800&q=80"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-p6UMVXRYTmSn4spiPDWRTAhPL-zk4KzVq51aoa6OfoG7watTHzsBssY&s=10 "
     ],
     price: 9900,
     originalPrice: 11500,
@@ -772,7 +772,7 @@ export const products = [
     name: "Silver Mountain Water",
     brand: "Creed",
     brandId: "creed",
-    image: "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=800&q=80",
+    image: "https://m.media-amazon.com/images/I/81Ccv5vX4-L._AC_UF1000,1000_QL80_.jpg",
     images: [
       "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=800&q=80"
     ],
@@ -802,7 +802,7 @@ export const products = [
     name: "Bade'e Al Oud (Oud for Glory)",
     brand: "Lattafa",
     brandId: "lattafa",
-    image: "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80",
+    image: "https://fragfreak.in/cdn/shop/files/lattafa-bade-e-al-oud-oud-for-glory-edp.jpg?v=1781197913&width=1024",
     images: [
       "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=800&q=80"
     ],
@@ -829,10 +829,10 @@ export const products = [
   },
   {
     id: "armani-si-passione",
-    name: "Sì Passione Eau de Parfum",
+    name: "Si Passione Eau de Parfum",
     brand: "Giorgio Armani",
     brandId: "armani",
-    image: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrXj_Aqbm056oFWdb2k36f6T_NEsag6prOyYTTjKcpfXI5iCD0h6K-531Y&s=10",
     images: [
       "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80"
     ],
@@ -919,10 +919,10 @@ export const products = [
   },
   {
     id: "rasasi-shuhrah-pour-homme",
-    name: "Shuhrah Pour Homme",
+    name: "Shuhrah for Men",
     brand: "Rasasi",
     brandId: "rasasi",
-    image: "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80",
+    image: "https://www.perfume24x7.com/cdn/shop/products/RasasiShuhrahEDPForMen90ml_1800x1800.jpg?v=1776859681",
     images: [
       "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80"
     ],
@@ -949,10 +949,10 @@ export const products = [
   },
   {
     id: "ch-bad-boy-cobalt",
-    name: "Bad Boy Cobalt Électrique",
+    name: "Bad Boy Cobalt Electric",
     brand: "Carolina Herrera",
     brandId: "carolina-herrera",
-    image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80",
+    image: "https://img.tatacliq.com/images/i22//437Wx649H/MP000000025285190_437Wx649H_202502061421282.jpeg",
     images: [
       "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80"
     ],

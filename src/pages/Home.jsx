@@ -24,12 +24,12 @@ import {
 
 // Lightweight GPU-composited scroll reveal. Only opacity and transform are animated.
 const sectionReveal = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.42,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -164,7 +164,7 @@ const HeroSection = memo(() => {
                 initial={{ opacity: 0, x: -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.35, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute -bottom-6 -left-4 sm:-left-8 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-luxury-border max-w-[210px] hidden sm:block z-30"
+                className="absolute -bottom-6 -left-4 sm:-left-8 bg-white/95 p-4 rounded-2xl shadow-xl border border-luxury-border max-w-[210px] hidden sm:block z-30"
               >
                 <div className="flex items-center gap-1.5 text-amber-500 mb-1">
                   {[...Array(5)].map((_, i) => (
@@ -251,8 +251,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
           <div>
@@ -289,8 +289,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="bg-charcoal text-ivory py-16 sm:py-24"
+        viewport={{ once: true, amount: 0.04 }}
+        className="bg-charcoal text-ivory py-16 sm:py-24 cv-auto"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
@@ -303,7 +303,7 @@ export const Home = () => {
             </h2>
 
             <p className="text-sm text-ivory/70 mt-3">
-              Explore masterpieces crafted by French haute couture houses,
+              Explore masterpieces crafted by French luxury couture houses,
               Italian style icons, British legacies, and royal Middle Eastern masters.
             </p>
           </div>
@@ -313,7 +313,7 @@ export const Home = () => {
               <Link
                 key={brand.id}
                 to={`/brand/${brand.id}`}
-                className="group p-5 bg-charcoal-light hover:bg-gold/15 rounded-2xl border border-charcoal-light hover:border-gold/50 transition-colors duration-250 text-center flex flex-col justify-center items-center space-y-2"
+                className="group p-5 bg-charcoal-light hover:bg-gold/15 rounded-2xl border border-charcoal-light hover:border-gold/50 transition-colors duration-200 text-center flex flex-col justify-center items-center space-y-2"
               >
                 <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-ivory group-hover:text-gold transition-colors">
                   {brand.name}
@@ -329,7 +329,7 @@ export const Home = () => {
           <div className="text-center mt-12">
             <Link
               to="/brands"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-ivory text-charcoal hover:bg-gold hover:text-white rounded-full text-xs uppercase tracking-widest font-semibold transition-colors duration-250 shadow-md"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-ivory text-charcoal hover:bg-gold hover:text-white rounded-full text-xs uppercase tracking-widest font-semibold transition-colors duration-200 shadow-md"
             >
               <span>Explore All Brand Showcases</span>
               <ArrowRight className="w-4 h-4" />
@@ -346,8 +346,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12">
           <div>
@@ -387,8 +387,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="bg-gradient-to-b from-beige/20 via-ivory to-beige/20 py-16 sm:py-24 border-y border-luxury-border"
+        viewport={{ once: true, amount: 0.04 }}
+        className="bg-gradient-to-b from-beige/20 via-ivory to-beige/20 py-16 sm:py-24 border-y border-luxury-border cv-auto"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
@@ -464,8 +464,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="relative rounded-3xl overflow-hidden bg-charcoal text-white p-8 sm:p-12 lg:p-16 border border-gold/30 shadow-2xl">
           <div className="relative z-10 max-w-2xl space-y-5">
@@ -519,7 +519,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: true, amount: 0.04 }}
+        className="cv-auto"
       >
         <NotesExplorer />
       </motion.div>
@@ -532,8 +533,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="flex items-center justify-between mb-8 sm:mb-12">
           <div>
@@ -573,15 +574,15 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Luxury Collection */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-luxury-border shadow-sm flex flex-col justify-between">
             <div className="mb-6">
               <span className="text-xs uppercase font-bold tracking-widest text-gold block mb-1">
-                Haute Parfumerie
+                High Perfumery
               </span>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
@@ -589,7 +590,7 @@ export const Home = () => {
               </h3>
 
               <p className="text-xs sm:text-sm text-charcoal/70 mt-1">
-                Creed, Tom Ford Private Blend, and French Haute Couture
+                Creed, Tom Ford Private Blend, and French Luxury Couture
                 creations crafted with rare harvests.
               </p>
             </div>
@@ -655,8 +656,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -696,8 +697,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="bg-beige/25 py-16 sm:py-20 border-y border-luxury-border"
+        viewport={{ once: true, amount: 0.04 }}
+        className="bg-beige/25 py-16 sm:py-20 border-y border-luxury-border cv-auto"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-12">
@@ -726,7 +727,7 @@ export const Home = () => {
                 <p className="text-xs sm:text-sm text-charcoal/80 italic leading-relaxed">
                   "Fragrance Hub makes comparing Dior and Lattafa perfumes
                   side by side completely effortless. The Mood Finder
-                  recommended Khamrah for cozy winter nights, and it is sheer magic!"
+                  recommended Khamrah Eau de Parfum for cozy winter nights, and it is sheer magic!"
                 </p>
               </div>
 
@@ -756,7 +757,7 @@ export const Home = () => {
                 <p className="text-xs sm:text-sm text-charcoal/80 italic leading-relaxed">
                   "I took the Scent Match Quiz hoping to find something
                   distinct from my usual sweet florals. It pointed me to
-                  Baccarat Rouge and Burberry Goddess. The curated notes
+                  Baccarat Rouge 540 Extract and Burberry Goddess Eau de Parfum. The curated notes
                   breakdown is phenomenal!"
                 </p>
               </div>
@@ -813,8 +814,8 @@ export const Home = () => {
         variants={sectionReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.08 }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        viewport={{ once: true, amount: 0.04 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto"
       >
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-luxury-border shadow-sm">
           <div className="max-w-3xl mx-auto text-center space-y-4">

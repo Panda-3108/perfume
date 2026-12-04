@@ -12,26 +12,26 @@ import { useCartActions } from '../context/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
 const stagger = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.08 }
+    transition: { staggerChildren: 0.04 }
   }
 };
 
 const reveal = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 14 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.08 },
-  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+  viewport: { once: true, amount: 0.04 },
+  transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] }
 };
 
 const faqs = [
@@ -481,7 +481,7 @@ export const Contact = () => {
                   </span>
 
                   <span
-                    className={`flex-shrink-0 transform-gpu transition-transform duration-250 ease-out ${
+                    className={`flex-shrink-0 transform-gpu transition-transform duration-200 ease-out ${
                       isOpen ? 'rotate-180' : 'rotate-0'
                     }`}
                   >

@@ -9,12 +9,9 @@ export default function SmoothScroll({ children }) {
   useEffect(() => {
     const instance = new Lenis({
       autoRaf: true,
-      lerp: 0.1,
-      duration: 1.15,
+      lerp: 0.11,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.1,
-      stopInertiaOnNavigate: true,
+      wheelMultiplier: 0.95,
       respectReducedMotion: true,
     });
 

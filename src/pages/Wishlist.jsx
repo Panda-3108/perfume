@@ -9,16 +9,16 @@ const pageVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.3, staggerChildren: 0.06 },
+    transition: { duration: 0.26, staggerChildren: 0.035 },
   },
 };
 
 const revealUp = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
   },
 };
 

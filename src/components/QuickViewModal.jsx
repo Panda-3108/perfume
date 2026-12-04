@@ -41,10 +41,11 @@ export const QuickViewModal = ({ product, isOpen, onClose }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-charcoal/60"
           />
 
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}

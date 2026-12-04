@@ -1,0 +1,147 @@
+/* ==========================================================================
+   SplashScreen: ivory theme + camera travel through the FH monogram
+   Timeline is 3500ms. Keep in sync with TOTAL_SEQUENCE_MS in SplashScreen.jsx
+     0   - 700   ivory screen
+     150 - 950   logo reveal (JS / Web Animations API)
+     700 - 1300  wordmark reveal
+     1900 - 3300 zoom through the monogram (JS)
+     3100 - 3500 backdrop dissolves into the homepage (same ivory, no seam)
+   Transform and opacity only. No glow, drop-shadow or shine on the logo.
+   ========================================================================== */
+
+:root {
+  --splash-total: 3500ms;
+}
+
+/* Matches body background (#FAF8F4 / bg-ivory) for zero colour shift */
+.splash-backdrop {
+  background-color: #faf8f4;
+  will-change: opacity;
+}
+
+.splash-backdrop--active {
+  animation: splashBackdropDissolve var(--splash-total) linear forwards;
+}
+
+/* Logo: opacity + transform are driven by the Web Animations API.
+   Origin = open space inside the H, so the strokes sweep outward past the screen. */
+.splash-logo-stage {
+  display: block;
+  line-height: 0;
+  transform-origin: 65% 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.splash-wordmark-stage {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.splash-wordmark-stage--active {
+  animation: splashWordmarkTimeline var(--splash-total) linear forwards;
+}
+
+.splash-divider {
+  transform: scaleX(0);
+}
+
+.splash-wordmark-stage--active .splash-divider {
+  animation: splashDividerGrow var(--splash-total) linear forwards;
+}
+
+/* Homepage wrapper: settles forward as the camera clears the monogram */
+.splash-home-stage {
+  transform: scale(0.972);
+  transform-origin: 50% 40%;
+  animation: splashHomeArrive 1s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards;
+  will-change: transform;
+}
+
+@keyframes splashBackdropDissolve {
+  0%,
+  88.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splashWordmarkTimeline {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  37% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  54% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splashDividerGrow {
+  0%,
+  22% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  40%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashHomeArrive {
+  0% {
+    transform: scale(0.972);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-backdrop--active {
+    animation: splashReducedFade 0.55s ease forwards;
+  }
+
+  .splash-logo-stage,
+  .splash-wordmark-stage--active {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .splash-divider,
+  .splash-wordmark-stage--active .splash-divider {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .splash-home-stage {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes splashReducedFade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

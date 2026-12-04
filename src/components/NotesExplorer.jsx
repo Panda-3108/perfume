@@ -123,9 +123,9 @@ export const NotesExplorer = memo(() => {
               <button
                 key={note.id}
                 onClick={() => setSelectedNote(note)}
-                className={`p-3 rounded-xl border text-left transition-colors duration-200 flex flex-col justify-between ${
+                className={`p-3 rounded-xl border text-left transition-[transform,background-color,border-color] duration-200 flex flex-col justify-between transform-gpu ${
                   isSelected
-                    ? 'bg-charcoal text-ivory border-gold shadow-lg scale-102 ring-2 ring-gold/40'
+                    ? 'bg-charcoal text-ivory border-gold shadow-lg scale-[1.02] ring-2 ring-gold/40'
                     : 'bg-white hover:bg-ivory border-luxury-border text-charcoal hover:border-gold/40'
                 }`}
               >

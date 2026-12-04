@@ -197,11 +197,12 @@ export const AuthModal = ({ isOpen, onClose, user, onAuthSuccess, onSignOut }) =
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.01 : 0.22 }}
             onClick={onClose}
-            className="fixed inset-0 bg-charcoal/55 backdrop-blur-sm"
+            className="fixed inset-0 bg-charcoal/60"
           />
 
           {/* Modal Card */}
           <motion.div
+            data-lenis-prevent
             initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 16 }}
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
@@ -456,7 +457,7 @@ export const AuthModal = ({ isOpen, onClose, user, onAuthSuccess, onSignOut }) =
                   {/* Primary Submit CTA */}
                   <button
                     type="submit"
-                    className="w-full mt-2 py-3.5 px-6 rounded-full bg-charcoal hover:bg-gold text-ivory text-xs uppercase tracking-widest font-semibold shadow-lg hover:shadow-luxury-hover transition-all duration-300 flex items-center justify-center gap-2 group"
+                    className="w-full mt-2 py-3.5 px-6 rounded-full bg-charcoal hover:bg-gold text-ivory text-xs uppercase tracking-widest font-semibold shadow-lg transition-colors duration-200 flex items-center justify-center gap-2 group"
                   >
                     <span>
                       {mode === 'login' && 'Login'}

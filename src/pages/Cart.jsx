@@ -9,18 +9,18 @@ import {
 } from 'lucide-react';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
 const stagger = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.06 }
+    transition: { staggerChildren: 0.035 }
   }
 };
 

@@ -46,11 +46,12 @@ export const CartDrawer = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={() => setIsCartOpen(false)}
-            className="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-charcoal/60"
           />
 
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
             <motion.div
+              data-lenis-prevent
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}

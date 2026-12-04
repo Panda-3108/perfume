@@ -8,7 +8,7 @@ const staggerContainer = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.06
+      staggerChildren: 0.03
     }
   }
 };
@@ -16,13 +16,13 @@ const staggerContainer = {
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 20
+    y: 16
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.38,
       ease: [0.22, 1, 0.36, 1]
     }
   }
@@ -31,15 +31,15 @@ const fadeUp = {
 const cardAnimation = {
   hidden: {
     opacity: 0,
-    y: 22,
-    scale: 0.98
+    y: 16,
+    scale: 0.985
   },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.45,
+      duration: 0.34,
       ease: [0.22, 1, 0.36, 1]
     }
   }
@@ -141,30 +141,18 @@ export const Brands = () => {
           <MapPin className="w-3.5 h-3.5 text-gold mr-1 hidden sm:inline" />
 
           {origins.map((origin) => (
-            <motion.button
+            <button
+              type="button"
               key={origin}
-              whileTap={{ scale: 0.94 }}
               onClick={() => setSelectedOrigin(origin)}
-              className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+              className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-[transform,background-color,color,border-color] duration-200 active:scale-95 transform-gpu ${
                 selectedOrigin === origin
-                  ? 'bg-charcoal text-ivory shadow-sm'
+                  ? 'bg-charcoal text-ivory border border-gold/50 shadow-sm'
                   : 'bg-ivory border border-luxury-border text-charcoal/70 hover:border-gold'
               }`}
             >
               {origin}
-
-              {selectedOrigin === origin && (
-                <motion.span
-                  layoutId="originIndicator"
-                  className="absolute inset-0 rounded-lg border border-gold/50 pointer-events-none"
-                  transition={{
-                    type: 'spring',
-                    stiffness: 350,
-                    damping: 30
-                  }}
-                />
-              )}
-            </motion.button>
+            </button>
           ))}
         </div>
       </motion.div>

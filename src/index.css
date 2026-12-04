@@ -116,6 +116,11 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
 }
 
 /* =================================

@@ -144,9 +144,9 @@ export const ProductDetails = () => {
                   <button
                     key={idx}
                     onClick={() => setSelectedImage(img)}
-                    className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-[opacity,border-color] duration-200 flex-shrink-0 bg-white ${
+                      className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-[transform,opacity,border-color] duration-200 flex-shrink-0 bg-white transform-gpu ${
                       selectedImage === img
-                        ? 'border-gold shadow-md scale-102'
+                        ? 'border-gold shadow-md scale-[1.03]'
                         : 'border-luxury-border opacity-70 hover:opacity-100'
                     }`}
                   >
@@ -527,7 +527,7 @@ export const ProductDetails = () => {
 
         {/* Related Perfumes from Same Brand */}
         {brandProducts.length > 0 && (
-          <div className="mt-16 sm:mt-24">
+          <div className="mt-16 sm:mt-24 cv-auto">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-xs uppercase font-bold tracking-widest text-gold block mb-1">
@@ -554,7 +554,7 @@ export const ProductDetails = () => {
 
         {/* Similar Products from Other Brands */}
         {similarProducts.length > 0 && (
-          <div className="mt-16 sm:mt-24">
+          <div className="mt-16 sm:mt-24 cv-auto">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-xs uppercase font-bold tracking-widest text-gold block mb-1">
@@ -581,7 +581,7 @@ export const ProductDetails = () => {
       </div>
 
       {/* Sticky Bottom Purchase Bar on Mobile */}
-      <div className="lg:hidden fixed bottom-14 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-luxury-border p-3 shadow-2xl flex items-center justify-between gap-3">
+      <div className="lg:hidden fixed bottom-14 inset-x-0 z-30 bg-white/[0.98] border-t border-luxury-border p-3 shadow-2xl flex items-center justify-between gap-3">
         <div>
           <span className="text-[10px] text-charcoal/50 block font-medium">Selected: {selectedSize}ml</span>
           <span className="font-serif text-lg font-bold text-charcoal">

@@ -9,6 +9,7 @@ import { AuthModal } from './AuthModal';
 
 const navLinks = [
   { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
   { name: 'Shop All', path: '/shop' },
   { name: 'Men', path: '/shop?gender=Men' },
   { name: 'Women', path: '/shop?gender=Women' },
@@ -16,6 +17,7 @@ const navLinks = [
   { name: 'Brands', path: '/brands' },
   { name: 'Discover Your Mood', path: '/mood-finder' },
   { name: 'Fragrance Quiz', path: '/quiz' },
+  
 ];
 
 export const Navbar = () => {
@@ -85,11 +87,19 @@ export const Navbar = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const handleOpenAccount = () => setIsAuthModalOpen(true);
+    window.addEventListener('fragrance-hub:open-account', handleOpenAccount);
+    return () => {
+      window.removeEventListener('fragrance-hub:open-account', handleOpenAccount);
+    };
+  }, []);
+
   return (
     <>
       {/* Promotional Announcement Bar */}
       <div className="bg-charcoal text-ivory text-xs py-2 px-4 text-center font-medium tracking-wider flex items-center justify-center gap-2 relative z-40 border-b border-charcoal-light">
-        <Sparkles className="w-3.5 h-3.5 text-gold inline animate-pulse" />
+        <Sparkles className="w-3.5 h-3.5 text-gold inline" />
         <span>Discover your favorite fragrances | Free luxury delivery on orders above ₹2,500</span>
         <span className="hidden sm:inline font-mono text-gold-light ml-2 bg-charcoal-light px-2 py-0.5 rounded text-[10px]">
           CODE: FRAGRANCE20
@@ -98,37 +108,58 @@ export const Navbar = () => {
 
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-40 transition-[background-color,border-color,box-shadow,padding] duration-300 ease-out ${
+        className={`sticky top-0 z-40 py-3.5 sm:py-4 transition-[background-color,border-color,box-shadow] duration-300 ease-out ${
           isScrolled
-            ? 'bg-ivory/95 backdrop-blur-md shadow-sm border-b border-luxury-border py-3.5'
-            : 'bg-ivory border-b border-luxury-border/60 py-4 sm:py-5'
+            ? 'bg-ivory/[0.97] shadow-sm border-b border-luxury-border'
+            : 'bg-ivory border-b border-luxury-border/60'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            {/* Mobile Hamburger Button */}
-            <div className="flex items-center lg:hidden">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-charcoal hover:text-gold rounded-lg focus:outline-none transition-colors"
-                aria-label="Toggle navigation menu"
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            {/* Left Group: Mobile Hamburger + Brand Logo */}
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              <div className="flex items-center lg:hidden">
+                <button
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="p-1.5 sm:p-2 text-charcoal hover:text-gold rounded-lg focus:outline-none transition-colors"
+                  aria-label="Toggle navigation menu"
+                >
+                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </button>
+              </div>
+
+              {/* Brand Logo */}
+              <Link
+                to="/"
+                className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 group shrink-0"
+                aria-label="Fragrance Hub — Home"
               >
-                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
+                <picture className="shrink-0">
+                  <source srcSet="/images/logo.webp" type="image/webp" />
+                  <img
+                    src="/images/logo.png"
+                    alt="Fragrance Hub monogram"
+                    width={448}
+                    height={512}
+                    decoding="async"
+                    className={`w-auto object-contain select-none transition-[height,filter] duration-300 ease-out drop-shadow-[0_1px_1px_rgba(23,23,23,0.06)] group-hover:brightness-105 ${
+                      isScrolled ? 'h-9 sm:h-10' : 'h-10 sm:h-11 lg:h-12'
+                    }`}
+                  />
+                </picture>
+                <div className="flex flex-col items-start">
+                  <span className="font-serif text-lg sm:text-2xl lg:text-[22px] xl:text-[26px] font-bold tracking-tight text-charcoal group-hover:text-gold transition-colors leading-none whitespace-nowrap">
+                    Fragrance Hub
+                  </span>
+                  <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold font-semibold mt-1 whitespace-nowrap">
+                    Multi-Brand Marketplace
+                  </span>
+                </div>
+              </Link>
             </div>
 
-            {/* Logo */}
-            <Link to="/" className="flex flex-col items-start group">
-              <span className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-charcoal group-hover:text-gold transition-colors">
-                Fragrance Hub
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.25em] text-gold font-semibold -mt-0.5">
-                Multi-Brand Marketplace
-              </span>
-            </Link>
-
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.name}
@@ -147,11 +178,11 @@ export const Navbar = () => {
             </nav>
 
             {/* Action Icons */}
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
               {/* Search Trigger */}
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors flex items-center gap-2"
+                className="p-1.5 sm:p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors flex items-center gap-2"
                 title="Search fragrances"
                 aria-label="Search"
               >
@@ -164,13 +195,13 @@ export const Navbar = () => {
               {/* Wishlist Link */}
               <Link
                 to="/wishlist"
-                className="p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
+                className="p-1.5 sm:p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
                 title="Wishlist"
                 aria-label="Wishlist"
               >
                 <Heart className="w-5 h-5 stroke-[1.8]" />
                 {wishlistCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-gold text-charcoal text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                  <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 w-4 h-4 bg-gold text-charcoal text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                     {wishlistCount}
                   </span>
                 )}
@@ -179,13 +210,13 @@ export const Navbar = () => {
               {/* Cart Trigger */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
+                className="p-1.5 sm:p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
                 title="Shopping Bag"
                 aria-label="Cart"
               >
                 <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
                 {totalItemCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-charcoal text-ivory text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                  <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 w-4 h-4 bg-charcoal text-ivory text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                     {totalItemCount}
                   </span>
                 )}
@@ -195,7 +226,7 @@ export const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
+                className="p-1.5 sm:p-2.5 text-charcoal hover:text-gold hover:bg-beige/30 rounded-full transition-colors relative"
                 title={currentUser ? `Signed in as ${currentUser.name}` : 'Account & Login'}
                 aria-label={currentUser ? 'User account' : 'Sign in'}
               >
@@ -203,7 +234,7 @@ export const Navbar = () => {
                 {currentUser && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-2 right-2 w-2 h-2 bg-gold rounded-full ring-2 ring-ivory"
+                    className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-2 h-2 bg-gold rounded-full ring-2 ring-ivory"
                   />
                 )}
               </button>
@@ -220,9 +251,10 @@ export const Navbar = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="lg:hidden fixed inset-0 top-[102px] z-50 bg-charcoal/50 backdrop-blur-sm"
+              className="lg:hidden fixed inset-0 top-[102px] z-50 bg-charcoal/55"
             >
               <motion.div
+                data-lenis-prevent
                 initial={{ opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
@@ -279,7 +311,7 @@ export const Navbar = () => {
       />
 
       {/* Mobile Bottom Navigation Bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-luxury-border py-2 px-3 flex items-center justify-around shadow-lg">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/[0.98] border-t border-luxury-border py-2 px-3 flex items-center justify-around shadow-lg">
         <Link
           to="/"
           className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-medium ${
